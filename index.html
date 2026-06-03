@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic retraite médecin libéral — MédecinFinances</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #1a2744;
+  --navy2: #0f1f3d;
+  --gold: #c9a84c;
+  --gold-l: #e8c97a;
+  --white: #ffffff;
+  --off: #f8f7f4;
+  --light: #f0f4f8;
+  --text: #2a2a2a;
+  --muted: #6b7280;
+  --red: #ef4444;
+  --orange: #f97316;
+  --green: #22c55e;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy2);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* ── HEADER ── */
+.sim-header {
+  background: var(--navy);
+  border-bottom: 1px solid rgba(201,168,76,0.2);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sim-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+.sim-logo span { color: var(--gold); }
+.sim-back {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.sim-back:hover { color: var(--gold); }
+
+/* ── WRAPPER ── */
+.sim-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  margin-bottom: 32px;
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.progress-bar {
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+.step-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.step-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  transition: background 0.3s;
+}
+.step-dot.active { background: var(--gold); }
+.step-dot.done { background: rgba(201,168,76,0.4); }
+
+/* ── CARD ── */
+.sim-card {
+  background: var(--navy);
+  border-radius: 4px;
+  overflow: hidden;
+  display: none;
+}
+.sim-card.active { display: block; }
+
+.card-header {
+  padding: 28px 32px 20px;
+  border-bottom: 1px solid rgba(201,168,76,0.12);
+}
+.card-tag {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.card-tag::before { content: ''; width: 16px; height: 1px; background: var(--gold); }
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.2;
+}
+.card-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.45);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.card-body { padding: 24px 32px; }
+
+/* ── FORM ELEMENTS ── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+.field-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.field-hint {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.4;
+  margin-top: 3px;
+}
+.field-select, .field-input {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 2px;
+  padding: 11px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+.field-select { 
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='rgba(201,168,76,0.6)' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 32px;
+  cursor: pointer;
+}
+.field-select option { background: #0f1f3d; color: white; }
+.field-select:focus, .field-input:focus { border-color: var(--gold); }
+.field-input::placeholder { color: rgba(255,255,255,0.25); }
+
+/* Range */
+.range-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.range-value span { font-size: 13px; color: rgba(255,255,255,0.4); font-family: 'DM Sans', sans-serif; }
+.field-range {
+  width: 100%;
+  -webkit-appearance: none;
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255,255,255,0.15);
+  outline: none;
+  cursor: pointer;
+}
+.field-range::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+  border: 2px solid rgba(15,31,61,0.8);
+}
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: rgba(255,255,255,0.25);
+  margin-top: 4px;
+}
+
+/* Grid 2 cols */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* Optional block */
+.optional-block {
+  background: rgba(255,255,255,0.03);
+  border: 1px dashed rgba(255,255,255,0.1);
+  border-radius: 3px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.optional-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+.optional-toggle-label {
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+}
+.optional-toggle-btn {
+  font-size: 11px;
+  color: var(--gold);
+  background: none;
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 2px;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+.optional-toggle-btn:hover { background: rgba(201,168,76,0.08); }
+.optional-fields { display: none; margin-top: 16px; }
+.optional-fields.open { display: block; }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  width: 100%;
+  background: var(--gold);
+  border: none;
+  border-radius: 2px;
+  padding: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--navy);
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+.btn-primary:hover { background: var(--gold-l); }
+.btn-primary:disabled { background: rgba(201,168,76,0.3); cursor: not-allowed; }
+
+.btn-ghost {
+  width: 100%;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 2px;
+  padding: 11px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  cursor: pointer;
+  margin-top: 10px;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.3); color: rgba(255,255,255,0.6); }
+
+/* ── EMAIL GATE ── */
+.gate-intro {
+  background: rgba(201,168,76,0.06);
+  border-left: 2px solid var(--gold);
+  padding: 14px 16px;
+  border-radius: 0 3px 3px 0;
+  margin-bottom: 20px;
+}
+.gate-intro p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+}
+.gate-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.preview-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 2px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.preview-label {
+  font-size: 9px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+.preview-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: var(--gold);
+}
+.preview-val.blur { filter: blur(6px); user-select: none; }
+
+/* ── RÉSULTATS ── */
+.result-header {
+  padding: 28px 32px 0;
+}
+.result-score {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.score-modere  { background: rgba(34,197,94,0.12);  color: #4ade80; border: 1px solid rgba(34,197,94,0.2); }
+.score-eleve   { background: rgba(249,115,22,0.12); color: #fb923c; border: 1px solid rgba(249,115,22,0.2); }
+.score-critique{ background: rgba(239,68,68,0.12);  color: #f87171; border: 1px solid rgba(239,68,68,0.2); }
+.score-ok      { background: rgba(34,197,94,0.12);  color: #4ade80; border: 1px solid rgba(34,197,94,0.2); }
+
+.result-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.result-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.5;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 24px 32px 0;
+}
+.result-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.12);
+  border-radius: 2px;
+  padding: 16px 18px;
+  text-align: center;
+}
+.result-card-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+.result-card-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1;
+}
+.result-card-val.danger { color: #f87171; }
+.result-card-val.warn   { color: #fb923c; }
+.result-card-val.ok     { color: #4ade80; }
+.result-card-sub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.3);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* Alert */
+.result-alert {
+  margin: 20px 32px 0;
+  background: rgba(201,168,76,0.06);
+  border-left: 2px solid var(--gold);
+  padding: 14px 16px;
+  border-radius: 0 3px 3px 0;
+}
+.result-alert p {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+}
+
+/* Plan d'action */
+.plan-section {
+  margin: 20px 32px 0;
+}
+.plan-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.plan-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 2px;
+  border-left: 2px solid rgba(201,168,76,0.2);
+}
+.plan-item-icon {
+  font-size: 16px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.plan-item-text {
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+.plan-item-text strong { color: rgba(255,255,255,0.85); }
+
+/* CTAs */
+.result-ctas {
+  margin: 20px 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.cta-primary {
+  display: block;
+  background: var(--gold);
+  color: var(--navy);
+  text-align: center;
+  padding: 14px;
+  border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+}
+.cta-primary:hover { background: var(--gold-l); }
+.cta-secondary {
+  display: block;
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+  padding: 11px;
+  border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 1px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.cta-secondary:hover { border-color: rgba(255,255,255,0.25); color: rgba(255,255,255,0.8); }
+
+/* Disclaimer */
+.result-disclaimer {
+  margin: 16px 32px 32px;
+  font-size: 10px;
+  color: rgba(255,255,255,0.2);
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Sensitivity */
+.sensitivity {
+  margin: 20px 32px 0;
+  background: rgba(255,255,255,0.03);
+  border-radius: 2px;
+  padding: 16px;
+}
+.sensitivity-title {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.sensitivity-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 12px;
+}
+.sensitivity-row:last-child { border-bottom: none; }
+.sensitivity-label { color: rgba(255,255,255,0.45); }
+.sensitivity-val { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 15px; }
+
+/* Edge cases */
+.edge-case {
+  margin: 20px 32px 0;
+  background: rgba(34,197,94,0.06);
+  border: 1px solid rgba(34,197,94,0.2);
+  border-radius: 3px;
+  padding: 16px;
+}
+.edge-case p { font-size: 13px; color: #4ade80; line-height: 1.6; }
+
+/* Loading */
+.loading {
+  text-align: center;
+  padding: 40px 32px;
+  display: none;
+}
+.loading.active { display: block; }
+.loading-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.4);
+  margin-top: 12px;
+}
+.spinner {
+  width: 24px; height: 24px;
+  border: 2px solid rgba(201,168,76,0.2);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Error */
+.field-error {
+  font-size: 11px;
+  color: #f87171;
+  margin-top: 4px;
+  display: none;
+}
+.field-error.visible { display: block; }
+.field-select.error, .field-input.error { border-color: #ef4444; }
+
+/* Responsive */
+@media (max-width: 540px) {
+  .card-header, .card-body { padding: 20px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .result-grid { grid-template-columns: 1fr; }
+  .gate-preview { grid-template-columns: 1fr 1fr; }
+  .result-grid, .result-alert, .plan-section, .result-ctas, 
+  .result-disclaimer, .sensitivity, .edge-case, .result-header { 
+    padding-left: 20px; padding-right: 20px; 
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="sim-header">
+  <a href="https://www.medecin-finances.fr" class="sim-logo">Médecin<span>Finances</span></a>
+  <a href="https://www.medecin-finances.fr" class="sim-back">← Retour au site</a>
+</header>
+
+<div class="sim-wrap">
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="step-label">Étape 1 sur 4</span>
+      <span id="step-name">Votre profil</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:25%"></div></div>
+    <div class="step-dots">
+      <div class="step-dot active" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
+      <div class="step-dot" id="dot-3"></div>
+      <div class="step-dot" id="dot-4"></div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 1 — PROFIL ── -->
+  <div class="sim-card active" id="step-1">
+    <div class="card-header">
+      <div class="card-tag">Étape 1</div>
+      <div class="card-title">Votre profil médical</div>
+      <div class="card-sub">Ces informations permettent d'estimer votre durée de cotisation CARMF et votre profil de retraite.</div>
+    </div>
+    <div class="card-body">
+
+      <div class="field-group">
+        <div class="field-label">Votre spécialité</div>
+        <select class="field-select" id="specialite">
+          <option value="">Sélectionnez votre spécialité</option>
+          <option value="generaliste">Médecine générale</option>
+          <option value="cardiologie">Cardiologie</option>
+          <option value="pediatrie">Pédiatrie</option>
+          <option value="ophtalmologie">Ophtalmologie</option>
+          <option value="dermatologie">Dermatologie</option>
+          <option value="gynecologie">Gynécologie</option>
+          <option value="radiologie">Radiologie</option>
+          <option value="anesthesie">Anesthésie-Réanimation</option>
+          <option value="chirurgie">Chirurgie</option>
+          <option value="psychiatrie">Psychiatrie</option>
+          <option value="autre">Autre spécialité</option>
+        </select>
+        <div class="field-error" id="err-specialite">Veuillez sélectionner votre spécialité.</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field-group">
+          <div class="field-label">Votre âge actuel</div>
+          <input type="number" class="field-input" id="age" placeholder="ex. 35" min="25" max="70">
+          <div class="field-error" id="err-age">Âge entre 25 et 70 ans.</div>
+        </div>
+        <div class="field-group">
+          <div class="field-label">Année d'installation</div>
+          <input type="number" class="field-input" id="annee-install" placeholder="ex. 2018" min="1970" max="2026">
+          <div class="field-error" id="err-install">Année entre 1970 et 2026.</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Secteur conventionnel</div>
+        <select class="field-select" id="secteur">
+          <option value="">Sélectionnez votre secteur</option>
+          <option value="s1">Secteur 1 (tarifs opposables)</option>
+          <option value="s2">Secteur 2 (dépassements honoraires)</option>
+          <option value="s3">Secteur 3 (non conventionné)</option>
+          <option value="nc">Non conventionné / Remplaçant</option>
+        </select>
+        <div class="field-hint">Le secteur détermine votre accès à l'ASV (Allocations Supplémentaires Vieillesse).</div>
+        <div class="field-error" id="err-secteur">Veuillez sélectionner votre secteur.</div>
+      </div>
+
+      <button class="btn-primary" onclick="goStep2()">Continuer →</button>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 2 — REVENUS ── -->
+  <div class="sim-card" id="step-2">
+    <div class="card-header">
+      <div class="card-tag">Étape 2</div>
+      <div class="card-title">Revenus et objectif retraite</div>
+      <div class="card-sub">Ces données permettent d'estimer votre niveau de vie actuel et l'écart à combler à la retraite.</div>
+    </div>
+    <div class="card-body">
+
+      <div class="field-group">
+        <div class="field-label">Vos revenus BNC annuels moyens</div>
+        <div class="range-value" id="bnc-display">80 000 <span>€/an</span></div>
+        <input type="range" class="field-range" id="bnc" min="30000" max="300000" step="5000" value="80000"
+               oninput="updateRange('bnc', 'bnc-display', '€/an')">
+        <div class="range-labels"><span>30 000 €</span><span>300 000 €</span></div>
+        <div class="field-hint">Revenu brut BNC avant charges sociales et impôt.</div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Revenu net mensuel souhaité à la retraite</div>
+        <div class="range-value" id="revenu-retraite-display">3 000 <span>€/mois</span></div>
+        <input type="range" class="field-range" id="revenu-retraite" min="1000" max="10000" step="100" value="3000"
+               oninput="updateRange('revenu-retraite', 'revenu-retraite-display', '€/mois')">
+        <div class="range-labels"><span>1 000 €</span><span>10 000 €</span></div>
+        <div class="field-hint">Le montant dont vous souhaitez disposer net chaque mois une fois à la retraite.</div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Âge souhaité de départ à la retraite</div>
+        <select class="field-select" id="age-depart">
+          <option value="62">62 ans</option>
+          <option value="65" selected>65 ans</option>
+          <option value="67">67 ans</option>
+          <option value="70">70 ans</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:8px;">
+        <button class="btn-ghost" style="margin-top:0;" onclick="goStep(1)">← Retour</button>
+        <button class="btn-primary" style="margin-top:0;" onclick="goStep3()">Continuer →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 3 — PATRIMOINE (OPTIONNEL) ── -->
+  <div class="sim-card" id="step-3">
+    <div class="card-header">
+      <div class="card-tag">Étape 3</div>
+      <div class="card-title">Patrimoine retraite existant</div>
+      <div class="card-sub">Étape optionnelle — renseigner ces données améliore la précision du diagnostic.</div>
+    </div>
+    <div class="card-body">
+
+      <div class="optional-block">
+        <div class="optional-toggle" onclick="toggleOptional()">
+          <span class="optional-toggle-label">Ajouter mon patrimoine retraite (optionnel)</span>
+          <button class="optional-toggle-btn" id="optional-btn">Ajouter</button>
+        </div>
+        <div class="optional-fields" id="optional-fields">
+          <div class="field-group" style="margin-top:16px;">
+            <div class="field-label">Capital déjà constitué pour la retraite</div>
+            <div class="range-value" id="capital-exist-display">0 <span>€</span></div>
+            <input type="range" class="field-range" id="capital-exist" min="0" max="500000" step="5000" value="0"
+                   oninput="updateRange('capital-exist', 'capital-exist-display', '€')">
+            <div class="range-labels"><span>0 €</span><span>500 000 €</span></div>
+            <div class="field-hint">PER, assurance-vie, PEA, immobilier net — total estimé dédié à la retraite.</div>
+          </div>
+          <div class="field-group">
+            <div class="field-label">Effort d'épargne mensuel actuel dédié à la retraite</div>
+            <div class="range-value" id="epargne-actuelle-display">0 <span>€/mois</span></div>
+            <input type="range" class="field-range" id="epargne-actuelle" min="0" max="5000" step="50" value="0"
+                   oninput="updateRange('epargne-actuelle', 'epargne-actuelle-display', '€/mois')">
+            <div class="range-labels"><span>0 €</span><span>5 000 €</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px;">
+        <button class="btn-ghost" style="margin-top:0;" onclick="goStep(2)">← Retour</button>
+        <button class="btn-primary" style="margin-top:0;" onclick="goStep4()">Continuer →</button>
+      </div>
+      <button class="btn-ghost" onclick="goStep4()">Passer cette étape →</button>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 4 — EMAIL GATE ── -->
+  <div class="sim-card" id="step-4">
+    <div class="card-header">
+      <div class="card-tag">Étape 4 sur 4</div>
+      <div class="card-title">Recevoir votre diagnostic</div>
+      <div class="card-sub">Votre diagnostic personnalisé est prêt. Indiquez votre email pour y accéder.</div>
+    </div>
+    <div class="card-body">
+
+      <div class="gate-intro">
+        <p>Votre diagnostic inclut : pension CARMF estimée, taux de remplacement, capital à constituer, effort mensuel et plan d'action selon votre profil.</p>
+      </div>
+
+      <!-- Preview floutée -->
+      <div class="gate-preview">
+        <div class="preview-card">
+          <div class="preview-label">Pension estimée</div>
+          <div class="preview-val blur" id="preview-pension">2 800 €</div>
+        </div>
+        <div class="preview-card">
+          <div class="preview-label">Taux remplacement</div>
+          <div class="preview-val blur" id="preview-taux">48 %</div>
+        </div>
+        <div class="preview-card">
+          <div class="preview-label">Écart mensuel</div>
+          <div class="preview-val blur" id="preview-ecart">1 900 €</div>
+        </div>
+        <div class="preview-card">
+          <div class="preview-label">Effort mensuel</div>
+          <div class="preview-val blur" id="preview-effort">1 250 €</div>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-label">Votre prénom</div>
+        <input type="text" class="field-input" id="prenom" placeholder="Votre prénom">
+        <div class="field-error" id="err-prenom">Veuillez indiquer votre prénom.</div>
+      </div>
+      <div class="field-group">
+        <div class="field-label">Votre adresse email</div>
+        <input type="email" class="field-input" id="email" placeholder="votre@email.com">
+        <div class="field-error" id="err-email">Adresse email invalide.</div>
+      </div>
+
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <div class="loading-text">Calcul de votre diagnostic en cours…</div>
+      </div>
+
+      <button class="btn-primary" id="submit-btn" onclick="submitAndCalculate()">Accéder à mon diagnostic →</button>
+      <button class="btn-ghost" onclick="goStep(3)">← Retour</button>
+
+      <p style="font-size:10px; color:rgba(255,255,255,0.2); margin-top:14px; line-height:1.5; text-align:center;">
+        Vos données sont confidentielles. Aucun spam. Désabonnement en un clic.
+      </p>
+    </div>
+  </div>
+
+  <!-- ── ÉTAPE 5 — RÉSULTATS ── -->
+  <div class="sim-card" id="step-5">
+
+    <div class="result-header" style="padding-top:28px;">
+      <div class="result-score" id="result-score-badge">…</div>
+      <div class="result-headline" id="result-headline">Votre diagnostic retraite</div>
+      <div class="result-sub" id="result-sub">Estimation pédagogique basée sur vos paramètres</div>
+    </div>
+
+    <div class="result-grid">
+      <div class="result-card">
+        <div class="result-card-label">Pension CARMF estimée</div>
+        <div class="result-card-val" id="r-pension">—</div>
+        <div class="result-card-sub">brut mensuel — estimation indicative</div>
+      </div>
+      <div class="result-card">
+        <div class="result-card-label">Taux de remplacement</div>
+        <div class="result-card-val" id="r-taux">—</div>
+        <div class="result-card-sub">de votre revenu net actuel estimé</div>
+      </div>
+      <div class="result-card">
+        <div class="result-card-label">Écart mensuel à combler</div>
+        <div class="result-card-val" id="r-ecart">—</div>
+        <div class="result-card-sub">entre objectif et pension estimée</div>
+      </div>
+      <div class="result-card">
+        <div class="result-card-label">Capital cible</div>
+        <div class="result-card-val" id="r-capital">—</div>
+        <div class="result-card-sub" id="r-capital-sub">à constituer d'ici la retraite</div>
+      </div>
+      <div class="result-card">
+        <div class="result-card-label">Effort mensuel estimé</div>
+        <div class="result-card-val" id="r-effort">—</div>
+        <div class="result-card-sub" id="r-effort-sub">à investir à 5 %/an (hypothèse)</div>
+      </div>
+      <div class="result-card">
+        <div class="result-card-label">Durée de cotisation estimée</div>
+        <div class="result-card-val" id="r-duree">—</div>
+        <div class="result-card-sub">années CARMF au départ prévu</div>
+      </div>
+    </div>
+
+    <!-- Edge case positif -->
+    <div class="edge-case" id="edge-ok" style="display:none;">
+      <p id="edge-ok-text">✓ Votre situation est favorable.</p>
+    </div>
+
+    <!-- Message diagnostic -->
+    <div class="result-alert">
+      <p id="r-message">…</p>
+    </div>
+
+    <!-- Sensibilité à l'âge -->
+    <div class="sensitivity" id="sensitivity-block">
+      <div class="sensitivity-title">Sensibilité au moment où vous commencez</div>
+      <div class="sensitivity-row">
+        <span class="sensitivity-label">Si vous commencez maintenant</span>
+        <span class="sensitivity-val" id="sens-now">—</span>
+      </div>
+      <div class="sensitivity-row">
+        <span class="sensitivity-label">Si vous attendez 5 ans</span>
+        <span class="sensitivity-val" id="sens-5">—</span>
+      </div>
+      <div class="sensitivity-row">
+        <span class="sensitivity-label">Si vous attendez 10 ans</span>
+        <span class="sensitivity-val" id="sens-10">—</span>
+      </div>
+    </div>
+
+    <!-- Plan d'action -->
+    <div class="plan-section">
+      <div class="plan-title">Pistes à explorer selon votre profil</div>
+      <div id="plan-items"><!-- généré dynamiquement --></div>
+      <p style="font-size:10px; color:rgba(255,255,255,0.25); margin-top:10px; line-height:1.5;">
+        Ces pistes sont des orientations générales à titre éducatif. Elles ne constituent pas un conseil personnalisé. Consultez un CGP indépendant pour une analyse adaptée à votre situation réelle.
+      </p>
+    </div>
+
+    <!-- CTAs -->
+    <div class="result-ctas">
+      <button class="cta-primary" onclick="scrollToGuide()">Recevoir mon diagnostic complet par email</button>
+      <a href="https://www.medecin-finances.fr/#newsletter" class="cta-secondary">Télécharger le guide MédecinFinances 2026</a>
+      <a href="https://www.medecin-finances.fr/blog" class="cta-secondary">Lire nos articles sur la retraite CARMF →</a>
+    </div>
+
+    <!-- Disclaimer -->
+    <div class="result-disclaimer">
+      Ce simulateur fournit une estimation pédagogique d'écart retraite, non une liquidation officielle CARMF. Les montants sont indicatifs et varient selon votre durée réelle de cotisation, votre secteur et votre historique. Pour votre estimation officielle, consultez votre relevé CARMF sur carmf.fr → Espace personnel. Ce simulateur ne constitue pas un conseil en investissement ou un conseil patrimonial personnalisé. — MédecinFinances, édition 2026.
+    </div>
+
+  </div>
+
+</div><!-- /sim-wrap -->
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────
+const state = {
+  specialite: '', age: 0, anneeInstall: 0, secteur: '',
+  bnc: 80000, revenuRetraite: 3000, ageDepart: 65,
+  capitalExist: 0, epargneActuelle: 0,
+  optionalFilled: false,
+  prenom: '', email: '',
+};
+
+const CURRENT_YEAR = 2026;
+
+// ── FACTEURS SPÉCIALITÉ ────────────────────────────────────────
+// Indicatifs — calibrés sur données CARMF par spécialité
+// La spécialité est un indicateur parmi d'autres, non le facteur central
+const SP_FACTOR = {
+  generaliste: 1.00, cardiologie: 1.10, pediatrie: 0.97,
+  ophtalmologie: 1.22, dermatologie: 1.06, gynecologie: 1.04,
+  radiologie: 1.20, anesthesie: 1.25, chirurgie: 1.20,
+  psychiatrie: 1.02, autre: 1.03
+};
+
+// ── COEFFICIENTS NET PAR TRANCHE BNC ──────────────────────────
+// Remplace le coefficient unique 0.47
+// Approximation : revenu_net = BNC × coeff_net / 12
+function getNetCoeff(bnc) {
+  if (bnc <= 50000)  return 0.60;  // charges ~28%, IR ~12%
+  if (bnc <= 80000)  return 0.53;  // charges ~33%, IR ~14%
+  if (bnc <= 120000) return 0.47;  // charges ~38%, IR ~15%
+  if (bnc <= 180000) return 0.42;  // charges ~38%, IR ~20%
+  return 0.37;                     // charges ~38%, IR ~25%
+}
+
+// ── ASV SELON SECTEUR ─────────────────────────────────────────
+function getASVFactor(secteur) {
+  if (secteur === 's1') return 1.0;
+  if (secteur === 's2') return 0.5;
+  return 0.0; // s3, nc
+}
+
+// ── CALCUL PENSION CARMF ──────────────────────────────────────
+// Référence officielle : 2 967 €/mois bruts — CARMF juin 2025
+// Composants référence (35 ans, secteur 1) :
+//   Base CNAVPL : 668 € | Complémentaire : 1 339 € | ASV : 960 €
+function calcPension(specialite, age, anneeInstall, ageDepart, secteur) {
+  const yearsAlready = Math.max(0, CURRENT_YEAR - anneeInstall);
+  const yearsRemaining = Math.max(0, ageDepart - age);
+  const totalYears = Math.min(yearsAlready + yearsRemaining, 42); // plafond raisonnable
+  const ref = 35;
+  const prorata = Math.min(totalYears / ref, 1.2); // léger bonus si > 35 ans
+
+  const factor = SP_FACTOR[specialite] || 1.0;
+  const asvF = getASVFactor(secteur);
+
+  const base = 668 * prorata * factor;
+  const comp = 1339 * prorata * factor;
+  const asv  = 960 * asvF * prorata * factor;
+
+  return Math.min(Math.round(base + comp + asv), 4200);
+}
+
+// ── CALCUL EFFORT MENSUEL ─────────────────────────────────────
+// Capitalisation à 5%/an
+function calcEffort(capital, yearsToRetirement) {
+  if (yearsToRetirement <= 0) return 0;
+  const mois = yearsToRetirement * 12;
+  const r = 0.05 / 12;
+  const fv = ((Math.pow(1 + r, mois) - 1) / r);
+  return fv > 0 ? Math.round(capital / fv) : 0;
+}
+
+// ── SCORE DE RISQUE ───────────────────────────────────────────
+// Basé sur taux de remplacement + écart mensuel + capital existant
+function getScore(taux, ecart, capitalExist, capitalCible) {
+  const couverture = capitalExist / Math.max(capitalCible, 1);
+  if (taux >= 55 || couverture >= 0.8) return 'modere';
+  if (taux >= 38 || couverture >= 0.4) return 'eleve';
+  return 'critique';
+}
+
+// ── PLAN D'ACTION PERSONNALISÉ ────────────────────────────────
+function getPlanItems(bnc, age, ageDepart, secteur, taux) {
+  const items = [];
+  const yearsLeft = ageDepart - age;
+  const tmi = bnc > 180000 ? 45 : bnc > 130000 ? 41 : bnc > 80000 ? 30 : 11;
+
+  if (tmi >= 41) {
+    items.push({ icon: '📋', text: '<strong>PER à explorer en priorité</strong> — À votre niveau de BNC, la déduction fiscale PER peut être significative. Chaque euro déduit dans la tranche à 41 % peut économiser jusqu\'à 0,41 € d\'impôt. À valider avec la simulation de votre plafond réel (avis d\'imposition N-1).' });
+  } else if (tmi >= 30) {
+    items.push({ icon: '📋', text: '<strong>PER à étudier</strong> — Votre tranche à 30 % peut rendre le PER intéressant, selon votre horizon de départ et votre besoin de liquidité. À arbitrer avec l\'assurance-vie.' });
+  }
+
+  if (bnc > 150000) {
+    items.push({ icon: '🏢', text: '<strong>SELARL à simuler</strong> — Pour un BNC de votre niveau, une comparaison BNC vs SELARL peut révéler un écart fiscal notable. Cette piste mérite une simulation personnalisée avec un expert-comptable spécialisé professions de santé.' });
+  }
+
+  if (yearsLeft < 15 && yearsLeft > 0) {
+    items.push({ icon: '⏱', text: '<strong>Horizon retraite court</strong> — Avec ' + yearsLeft + ' années devant vous, l\'effort d\'épargne nécessaire est plus élevé. Envisager un départ plus tardif ou une augmentation progressive de l\'effort peut alléger la contrainte.' });
+  }
+
+  if (yearsLeft >= 20) {
+    items.push({ icon: '📈', text: '<strong>Le temps joue pour vous</strong> — Un horizon de ' + yearsLeft + ' ans permet de viser un rendement plus dynamique. Les unités de compte (PER, assurance-vie) peuvent être adaptées à cet horizon long.' });
+  }
+
+  if (secteur === 's3' || secteur === 'nc') {
+    items.push({ icon: '⚠️', text: '<strong>Absence d\'ASV</strong> — Votre secteur exclut les Allocations Supplémentaires Vieillesse (~960 €/mois de référence). L\'écart à combler est structurellement plus important que pour un médecin en secteur 1. Une prévoyance renforcée est particulièrement recommandée.' });
+  }
+
+  if (secteur === 'nc') {
+    items.push({ icon: '🔒', text: '<strong>Prévoyance à vérifier</strong> — En tant que remplaçant ou non conventionné, votre couverture CARMF est partielle. Vérifiez votre contrat de prévoyance individuel : délai de carence et rente invalidité.' });
+  }
+
+  if (taux < 35) {
+    items.push({ icon: '💡', text: '<strong>Diversification des enveloppes</strong> — Un taux de remplacement de cet ordre suggère d\'explorer plusieurs enveloppes complémentaires : PER, assurance-vie et immobilier locatif à crédit pour bénéficier de l\'effet de levier.' });
+  }
+
+  // Toujours ajouter
+  items.push({ icon: '📄', text: '<strong>Vérifier votre relevé CARMF</strong> — Téléchargez votre relevé de carrière sur carmf.fr → Espace personnel. C\'est le seul document qui donne votre estimation officielle. 5 minutes, gratuit.' });
+
+  return items.slice(0, 4); // max 4 pistes
+}
+
+// ── UI HELPERS ────────────────────────────────────────────────
+function fmt(n) { return Math.round(n).toLocaleString('fr-FR'); }
+
+function updateRange(id, displayId, unit) {
+  const val = parseInt(document.getElementById(id).value);
+  const display = document.getElementById(displayId);
+  display.innerHTML = fmt(val) + ' <span>' + unit + '</span>';
+  if (id === 'bnc') state.bnc = val;
+  if (id === 'revenu-retraite') state.revenuRetraite = val;
+  if (id === 'capital-exist') state.capitalExist = val;
+  if (id === 'epargne-actuelle') state.epargneActuelle = val;
+}
+
+function toggleOptional() {
+  const fields = document.getElementById('optional-fields');
+  const btn = document.getElementById('optional-btn');
+  if (fields.classList.contains('open')) {
+    fields.classList.remove('open');
+    btn.textContent = 'Ajouter';
+    state.optionalFilled = false;
+  } else {
+    fields.classList.add('open');
+    btn.textContent = 'Réduire';
+    state.optionalFilled = true;
+  }
+}
+
+function goStep(n) {
+  document.querySelectorAll('.sim-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+  updateProgress(n);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateProgress(step) {
+  const labels = ['', 'Votre profil', 'Revenus & objectif', 'Patrimoine (optionnel)', 'Diagnostic'];
+  const pct = [0, 25, 50, 75, 100];
+  document.getElementById('step-label').textContent = step <= 4 ? 'Étape ' + step + ' sur 4' : 'Résultats';
+  document.getElementById('step-name').textContent = labels[step] || 'Votre diagnostic';
+  document.getElementById('progress-fill').style.width = (step <= 4 ? pct[step] : 100) + '%';
+  for (let i = 1; i <= 4; i++) {
+    const dot = document.getElementById('dot-' + i);
+    dot.className = 'step-dot' + (i < step ? ' done' : i === step ? ' active' : '');
+  }
+}
+
+// ── VALIDATIONS ───────────────────────────────────────────────
+function validateStep1() {
+  let ok = true;
+  const sp = document.getElementById('specialite').value;
+  const age = parseInt(document.getElementById('age').value);
+  const yr = parseInt(document.getElementById('annee-install').value);
+  const sec = document.getElementById('secteur').value;
+
+  if (!sp) { showErr('specialite'); ok = false; } else hideErr('specialite');
+  if (!age || age < 25 || age > 70) { showErr('age'); ok = false; } else hideErr('age');
+  if (!yr || yr < 1970 || yr > 2026) { showErr('install'); ok = false; } else hideErr('install');
+  if (!sec) { showErr('secteur'); ok = false; } else hideErr('secteur');
+
+  if (ok) {
+    state.specialite = sp;
+    state.age = age;
+    state.anneeInstall = yr;
+    state.secteur = sec;
+  }
+  return ok;
+}
+
+function showErr(id) {
+  document.getElementById('err-' + id).classList.add('visible');
+  const field = document.getElementById(id);
+  if (field) field.classList.add('error');
+}
+function hideErr(id) {
+  document.getElementById('err-' + id).classList.remove('visible');
+  const field = document.getElementById(id);
+  if (field) field.classList.remove('error');
+}
+
+// ── NAVIGATION ────────────────────────────────────────────────
+function goStep2() {
+  if (!validateStep1()) return;
+  goStep(2);
+}
+
+function goStep3() {
+  state.bnc = parseInt(document.getElementById('bnc').value);
+  state.revenuRetraite = parseInt(document.getElementById('revenu-retraite').value);
+  state.ageDepart = parseInt(document.getElementById('age-depart').value);
+
+  // Calculer aperçu flou
+  calcPreview();
+  goStep(3);
+}
+
+function goStep4() {
+  state.capitalExist = parseInt(document.getElementById('capital-exist').value) || 0;
+  state.epargneActuelle = parseInt(document.getElementById('epargne-actuelle').value) || 0;
+  goStep(4);
+}
+
+function calcPreview() {
+  const pension = calcPension(state.specialite, state.age, state.anneeInstall, state.ageDepart, state.secteur);
+  const netMensuel = Math.round(state.bnc * getNetCoeff(state.bnc) / 12);
+  const taux = Math.round(pension / netMensuel * 100);
+  const ecart = Math.max(state.revenuRetraite - pension, 0);
+  const dureeRetraite = Math.max(85 - state.ageDepart, 10);
+  const capitalCible = Math.max((ecart * 12 * dureeRetraite) - state.capitalExist, 0);
+  const yearsLeft = state.ageDepart - state.age;
+  const effort = calcEffort(capitalCible, yearsLeft);
+
+  document.getElementById('preview-pension').textContent = fmt(pension) + ' €';
+  document.getElementById('preview-taux').textContent = taux + ' %';
+  document.getElementById('preview-ecart').textContent = fmt(ecart) + ' €';
+  document.getElementById('preview-effort').textContent = fmt(effort) + ' €';
+}
+
+// ── SUBMIT + CALCUL ───────────────────────────────────────────
+async function submitAndCalculate() {
+  const prenom = document.getElementById('prenom').value.trim();
+  const email = document.getElementById('email').value.trim();
+  let ok = true;
+
+  if (!prenom) { showErr('prenom'); ok = false; } else hideErr('prenom');
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showErr('email'); ok = false; } else hideErr('email');
+  if (!ok) return;
+
+  state.prenom = prenom;
+  state.email = email;
+
+  document.getElementById('submit-btn').disabled = true;
+  document.getElementById('loading').classList.add('active');
+
+  // Calculs
+  const pension = calcPension(state.specialite, state.age, state.anneeInstall, state.ageDepart, state.secteur);
+  const netMensuel = Math.round(state.bnc * getNetCoeff(state.bnc) / 12);
+  const taux = Math.round(pension / netMensuel * 100);
+  const ecart = Math.max(state.revenuRetraite - pension, 0);
+  const dureeRetraite = Math.max(85 - state.ageDepart, 10);
+  const capitalBrut = ecart * 12 * dureeRetraite;
+  const capitalCible = Math.max(capitalBrut - state.capitalExist, 0);
+  const yearsLeft = state.ageDepart - state.age;
+  const effortTotal = calcEffort(capitalBrut, yearsLeft);
+  const effortSupp = Math.max(effortTotal - state.epargneActuelle, 0);
+  const score = getScore(taux, ecart, state.capitalExist, capitalBrut);
+
+  // Appel Brevo
+  try {
+    await sendToBrevo(prenom, email, state.specialite, pension, taux);
+  } catch(e) {
+    console.log('Brevo error (non bloquant):', e);
+  }
+
+  // Afficher résultats
+  setTimeout(() => {
+    document.getElementById('loading').classList.remove('active');
+    displayResults(pension, taux, ecart, capitalCible, capitalBrut, effortTotal, effortSupp, yearsLeft, score);
+    goStep(5);
+  }, 1200);
+}
+
+function displayResults(pension, taux, ecart, capitalCible, capitalBrut, effortTotal, effortSupp, yearsLeft, score) {
+
+  // Score badge
+  const badge = document.getElementById('result-score-badge');
+  const labels = { modere: '⚠ Risque modéré', eleve: '🔴 Risque élevé', critique: '🔴 Risque critique' };
+  const classes = { modere: 'score-modere', eleve: 'score-eleve', critique: 'score-critique' };
+  badge.textContent = labels[score];
+  badge.className = 'result-score ' + classes[score];
+
+  // Headline
+  const headlines = {
+    modere: 'Votre situation retraite est gérable, mais un écart reste à combler.',
+    eleve:  'L\'écart entre vos revenus et votre pension est significatif.',
+    critique: 'Votre pension CARMF estimée couvrirait moins du tiers de vos revenus.'
+  };
+  document.getElementById('result-headline').textContent = headlines[score];
+  document.getElementById('result-sub').textContent = 'Estimation pédagogique basée sur vos paramètres — ' + CURRENT_YEAR;
+
+  // Cards
+  const tauxClass = taux < 35 ? 'danger' : taux < 50 ? 'warn' : '';
+  document.getElementById('r-pension').innerHTML = '<span>' + fmt(pension) + '&nbsp;€</span>';
+  document.getElementById('r-pension').className = 'result-card-val';
+  document.getElementById('r-taux').textContent = taux + ' %';
+  document.getElementById('r-taux').className = 'result-card-val ' + tauxClass;
+  document.getElementById('r-ecart').textContent = ecart > 0 ? fmt(ecart) + ' €' : '0 €';
+  document.getElementById('r-ecart').className = 'result-card-val ' + (ecart > 2000 ? 'danger' : ecart > 500 ? 'warn' : 'ok');
+
+  // Edge case : capital déjà suffisant
+  const edgeOk = document.getElementById('edge-ok');
+  if (state.capitalExist >= capitalBrut && capitalBrut > 0) {
+    edgeOk.style.display = 'block';
+    document.getElementById('edge-ok-text').textContent = '✓ Votre capital retraite déjà constitué semble suffisant pour couvrir l\'écart estimé. Continuez à l\'alimenter pour sécuriser votre objectif.';
+    document.getElementById('r-capital').textContent = fmt(capitalBrut) + ' €';
+    document.getElementById('r-capital-sub').textContent = 'capital cible estimé (déjà constitué ✓)';
+    document.getElementById('r-capital').className = 'result-card-val ok';
+    document.getElementById('r-effort').textContent = '—';
+    document.getElementById('r-effort-sub').textContent = 'effort actuel potentiellement suffisant';
+    document.getElementById('r-effort').className = 'result-card-val ok';
+    document.getElementById('sensitivity-block').style.display = 'none';
+  } else if (yearsLeft <= 0) {
+    // Edge case : départ immédiat / passé
+    edgeOk.style.display = 'block';
+    document.getElementById('edge-ok-text').textContent = '⚠ Votre âge de départ souhaité est très proche ou dépassé. Le calcul d\'effort est non applicable. Consultez directement la CARMF pour connaître votre pension réelle.';
+    document.getElementById('r-capital').textContent = fmt(capitalBrut) + ' €';
+    document.getElementById('r-capital').className = 'result-card-val warn';
+    document.getElementById('r-effort').textContent = 'N/A';
+    document.getElementById('r-effort').className = 'result-card-val';
+    document.getElementById('sensitivity-block').style.display = 'none';
+  } else if (state.epargneActuelle >= effortTotal && effortTotal > 0) {
+    // Edge case : effort actuel suffisant
+    edgeOk.style.display = 'block';
+    document.getElementById('edge-ok-text').textContent = '✓ Votre effort d\'épargne actuel (' + fmt(state.epargneActuelle) + ' €/mois) semble suffisant pour atteindre votre capital cible. Maintenez ce cap.';
+    document.getElementById('r-capital').textContent = fmt(capitalCible) + ' €';
+    document.getElementById('r-capital').className = 'result-card-val';
+    document.getElementById('r-effort').textContent = '0 €';
+    document.getElementById('r-effort-sub').textContent = 'effort supplémentaire estimé';
+    document.getElementById('r-effort').className = 'result-card-val ok';
+  } else {
+    document.getElementById('r-capital').textContent = fmt(capitalCible) + ' €';
+    document.getElementById('r-capital').className = 'result-card-val ' + (capitalCible > 500000 ? 'danger' : 'warn');
+    document.getElementById('r-effort').textContent = fmt(state.epargneActuelle > 0 ? effortSupp : effortTotal) + ' €/mois';
+    document.getElementById('r-effort-sub').textContent = state.epargneActuelle > 0
+      ? 'effort supplémentaire estimé (à 5 %/an)'
+      : 'effort mensuel estimé (à 5 %/an — hypothèse)';
+    document.getElementById('r-effort').className = 'result-card-val ' + (effortTotal > 3000 ? 'danger' : effortTotal > 1500 ? 'warn' : '');
+  }
+
+  // Durée cotisation
+  const yearsAlready = Math.max(0, CURRENT_YEAR - state.anneeInstall);
+  const totalYears = yearsAlready + Math.max(0, yearsLeft);
+  document.getElementById('r-duree').textContent = Math.min(totalYears, 42) + ' ans';
+  document.getElementById('r-duree').className = 'result-card-val';
+
+  // Message
+  const msgs = {
+    modere:   `Votre pension CARMF estimée couvrirait environ ${taux} % de votre revenu net actuel. Un écart de ${fmt(ecart)} €/mois reste à combler pour maintenir votre niveau de vie. Une stratégie d'épargne complémentaire permettrait de sécuriser cet objectif.`,
+    eleve:    `Votre pension CARMF estimée couvrirait environ ${taux} % de votre revenu actuel. L'écart mensuel estimé de ${fmt(ecart)} € représente un capital à constituer d'environ ${fmt(capitalBrut)} €. Plus tôt vous agissez, plus l'effort mensuel est réduit.`,
+    critique: `Votre taux de remplacement estimé de ${taux} % traduit un écart structurel important entre vos revenus d'activité et votre pension future. Avec ${yearsLeft} années devant vous, un effort mensuel d'environ ${fmt(effortTotal)} € permettrait de viser le capital cible de ${fmt(capitalBrut)} €.`
+  };
+  document.getElementById('r-message').innerHTML = msgs[score];
+
+  // Sensibilité
+  if (capitalBrut > 0 && yearsLeft > 5) {
+    document.getElementById('sens-now').textContent = fmt(calcEffort(capitalCible, yearsLeft)) + ' €/mois';
+    document.getElementById('sens-5').textContent = fmt(calcEffort(capitalCible, Math.max(yearsLeft - 5, 1))) + ' €/mois';
+    document.getElementById('sens-10').textContent = yearsLeft > 10
+      ? fmt(calcEffort(capitalCible, Math.max(yearsLeft - 10, 1))) + ' €/mois'
+      : 'Horizon insuffisant';
+  } else {
+    document.getElementById('sensitivity-block').style.display = 'none';
+  }
+
+  // Plan d'action
+  const planItems = getPlanItems(state.bnc, state.age, state.ageDepart, state.secteur, taux);
+  const planHtml = planItems.map(item =>
+    `<div class="plan-item"><div class="plan-item-icon">${item.icon}</div><div class="plan-item-text">${item.text}</div></div>`
+  ).join('');
+  document.getElementById('plan-items').innerHTML = planHtml;
+
+  // Update progress
+  document.getElementById('step-label').textContent = 'Diagnostic';
+  document.getElementById('step-name').textContent = 'Votre résultat personnalisé';
+  document.getElementById('progress-fill').style.width = '100%';
+}
+
+// ── BREVO ─────────────────────────────────────────────────────
+// Capture via page d'accueil medecin-finances.fr/#newsletter
+// La clé API n'est pas exposée côté client
+async function sendToBrevo(prenom, email, specialite, pension, taux) {
+  // Stockage local pour pré-remplir le formulaire homepage
+  try {
+    sessionStorage.setItem('mf_prenom', prenom);
+    sessionStorage.setItem('mf_email', email);
+    sessionStorage.setItem('mf_specialite', specialite);
+  } catch(e) {}
+  return Promise.resolve();
+}
+
+function scrollToGuide() {
+  const email = sessionStorage.getItem('mf_email') || '';
+  const prenom = sessionStorage.getItem('mf_prenom') || '';
+  let url = 'https://www.medecin-finances.fr/#newsletter';
+  window.location.href = url;
+}
+</script>
+
+</body>
+</html>
